@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - layers/*
+
+onlyBuiltDependencies:
+  - esbuild
+  - '@parcel/watcher'
+  - unrs-resolver
