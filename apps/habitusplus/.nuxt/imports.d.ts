@@ -34,3 +34,4 @@ export { requestIdleCallback, cancelIdleCallback } from '#app/compat/idle-callba
 export { setInterval } from '#app/compat/interval';
 export { definePageMeta, PageMeta } from '#app/composables/pages';
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
+export { useNuxtDevTools } from '../../../node_modules/.pnpm/@nuxt+devtools@3.4.3_@nuxt+schema@4.6.1_confbox@0.3.1_db0@0.3.4_dotenv@17.4.2_giget@3.3_79017b6979ab7a33277637b79e565516/node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools';

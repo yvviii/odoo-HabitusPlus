@@ -9,6 +9,9 @@ declare module "nitropack/types" {
     '/__nuxt_error': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../../../node_modules/.pnpm/@nuxt+nitro-server@4.6.1_@babel+plugin-syntax-typescript@7.29.7_@babel+core@7.29.7__@nu_bf70f7fdacecd3d03ca49b9ad0079a49/node_modules/@nuxt/nitro-server/dist/runtime/handlers/renderer').default>>>>
     }
+    '/__nuxt_dev__/error/**': {
+      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../../../node_modules/.pnpm/@nuxt+nitro-server@4.6.1_@babel+plugin-syntax-typescript@7.29.7_@babel+core@7.29.7__@nu_bf70f7fdacecd3d03ca49b9ad0079a49/node_modules/@nuxt/nitro-server/dist/runtime/handlers/error-channel').default>>>>
+    }
     '/__nuxt_island/**': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../server/#internal/nuxt/island-renderer').default>>>>
     }
