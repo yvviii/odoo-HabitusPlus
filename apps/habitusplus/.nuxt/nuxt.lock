@@ -1,0 +1,10 @@
+{
+  "pid": 71560,
+  "startedAt": 1792505092250,
+  "interactive": true,
+  "command": "dev",
+  "cwd": "/Users/evesteiger/Documents/Habitus Plus/odoo-HabitusPlus/apps/habitusplus",
+  "port": 3000,
+  "hostname": "::1",
+  "url": "http://[::1]:3000"
+}
