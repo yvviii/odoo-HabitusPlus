@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../../../Documents/Habitus Plus/odoo-HabitusPlus"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../layers"
+		},
+		{
+			"path": "../layers/base"
+		}
+	],
+	"settings": {}
+}

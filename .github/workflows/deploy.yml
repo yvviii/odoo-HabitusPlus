@@ -1,0 +1,66 @@
+name: Deploy auf green.ch
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Nächtlicher Rebuild (04:00 UTC), damit Änderungen in Odoo auf die Seiten kommen
+    - cron: '0 4 * * *'
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site:
+          - app: habitusplus
+            path_secret: GREEN_PATH_HABITUSPLUS
+          - app: schlossberg
+            path_secret: GREEN_PATH_SCHLOSSBERG
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Statische Seite bauen
+        run: pnpm --filter ${{ matrix.site.app }} generate
+        env:
+          NUXT_ODOO_URL: ${{ secrets.ODOO_URL }}
+          NUXT_ODOO_DB: ${{ secrets.ODOO_DB }}
+          NUXT_ODOO_API_KEY: ${{ secrets.ODOO_API_KEY }}
+
+      - name: SSH vorbereiten
+        env:
+          SSH_KEY: ${{ secrets.GREEN_SSH_KEY }}
+          SSH_HOST: ${{ secrets.GREEN_HOST }}
+          SSH_PORT: ${{ secrets.GREEN_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "${SSH_PORT:-22}" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Auf green.ch hochladen
+        env:
+          SSH_HOST: ${{ secrets.GREEN_HOST }}
+          SSH_PORT: ${{ secrets.GREEN_PORT }}
+          SSH_USER: ${{ secrets.GREEN_USER }}
+          REMOTE_PATH: ${{ secrets[matrix.site.path_secret] }}
+        run: |
+          rsync -avz \
+            -e "ssh -i ~/.ssh/id_deploy -p ${SSH_PORT:-22}" \
+            "apps/${{ matrix.site.app }}/.output/public/" \
+            "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"

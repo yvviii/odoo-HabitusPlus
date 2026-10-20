@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 141.76 141.76">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #1d1d1b;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #1d1d1b;
+        stroke-miterlimit: 10;
+        stroke-width: 9px;
+      }
+    </style>
+  </defs>
+  <g>
+    <line class="cls-2" x1="89.56" y1="75.01" x2="109.03" y2="75.01"/>
+    <rect class="cls-1" x="89.56" y="70.73" width="19.48" height="8.55"/>
+  </g>
+  <g>
+    <line class="cls-2" x1="83.3" y1="101.3" x2="83.3" y2="81.82"/>
+    <rect class="cls-1" x="79.02" y="81.82" width="8.55" height="19.48"/>
+  </g>
+  <circle class="cls-3" cx="71.9" cy="75.01" r="45.04"/>
+</svg>

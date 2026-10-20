@@ -1,0 +1,15 @@
+{
+  "name": "odoo-habitusplus",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:habitusplus": "pnpm --filter habitusplus dev",
+    "dev:schlossberg": "pnpm --filter schlossberg dev",
+    "generate": "pnpm -r --filter \"./apps/*\" generate",
+    "generate:habitusplus": "pnpm --filter habitusplus generate",
+    "generate:schlossberg": "pnpm --filter schlossberg generate"
+  }
+}
