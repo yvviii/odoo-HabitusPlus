@@ -441,11 +441,14 @@ address {
   display: block;
 }
 .about-hero {
-  background: var(--white);
+  /*   background: var(--white);
+ */
 }
 .about-hero-image {
-  background: var(--white);
-  justify-content: center;
+  /*   background: var(--white);
+ */
+  /*   justify-content: center;
+ */
   height: min(52vw, 760px);
   min-height: 420px;
   display: flex;
@@ -461,7 +464,7 @@ address {
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: clamp(40px, 8vw, 140px);
-  padding-top: 72px;
+  /*   padding-top: 72px; */
   padding-bottom: 100px;
   display: grid;
 }
@@ -482,7 +485,7 @@ address {
 }
 .service-section {
   background: var(--soft);
-  padding: 32px 0 96px;
+  padding: 32px 0 32px;
 }
 .service-grid {
   grid-template-columns: repeat(4, 1fr);
@@ -493,8 +496,7 @@ address {
   text-align: center;
 }
 .service-card figure {
-  background: var(--white);
-  height: 330px;
+  height: 260px;
   margin: 0 0 20px;
   position: relative;
   overflow: hidden;
@@ -504,9 +506,6 @@ address {
   width: 100%;
   height: 100%;
   transition: transform 0.8s;
-}
-.service-card:hover .service-photo {
-  transform: scale(1.05);
 }
 .service-card .service-emblem {
   object-fit: contain;
@@ -523,7 +522,7 @@ address {
 }
 .about-advice {
   background: var(--white);
-  padding: 80px 0 96px;
+  padding: 80px 0 100px;
 }
 .about-advice > .container > h4 {
   max-width: 760px;
@@ -670,8 +669,8 @@ address {
     gap: 32px;
   }
   .about-hero-copy {
-    padding-top: 56px;
-    padding-bottom: 72px;
+    /*     padding-top: 56px;
+    padding-bottom: 72px; */
   }
   .service-grid {
     grid-template-columns: repeat(2, 1fr);

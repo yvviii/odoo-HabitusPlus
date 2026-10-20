@@ -70,14 +70,15 @@ const prinzipien = [
             arbeitete ich eng mit Architekturbüros, Planenden, Bauherrschaften, Unternehmen, Fachpartnern und
             internen Projektteams zusammen.
           </p>
-          <h6>Mit HABITUS plus habe ich mich selbstständig gemacht. Daraus sind die vier Felder entstanden, die ich heute anbiete:</h6>
+          <h6>Mit HABITUS plus habe ich mich selbstständig gemacht. Daraus sind die vier Felder entstanden, die ich
+            heute anbiete:</h6>
         </div>
-        
+
         <h2 class="about-slogan" data-reveal="fade">
           <div class="about-hero-image">
-        <AssetImage name="portrait_nobg.png" alt="Daniel Steiger" />
-      </div>
-          <span>Erfahrung schafft Orientierung</span>
+            <AssetImage name="portrait_nobg.png" alt="Daniel Steiger" />
+          </div>
+          <span >Erfahrung schafft Orientierung</span>
           <span>Daniel Steiger</span>
         </h2>
       </div>
@@ -87,15 +88,11 @@ const prinzipien = [
       <div class="container">
         <h2 class="sr-only">Meine Beratungsfelder</h2>
         <div class="service-grid">
-          <article
-            v-for="service in dienstleistungen"
-            :key="service.name"
-            class="service-card"
-            :class="`reveal-${service.animation}`"
-            data-reveal
-          >
+          <article v-for="service in dienstleistungen" :key="service.name" class="service-card"
+            :class="`reveal-${service.animation}`" data-reveal>
             <figure>
-              <AssetImage :name="service.photo" :alt="service.name" class="service-photo" />
+              <!--               <AssetImage :name="service.photo" :alt="service.name" class="service-photo" />
+ -->
               <AssetImage :name="service.image" :alt="service.name" class="service-emblem" />
             </figure>
             <h3>{{ service.name }}</h3>
@@ -107,7 +104,8 @@ const prinzipien = [
     <section class="about-advice">
       <div class="container">
         <h2 data-reveal="fade">Mein Verständnis von Beratung</h2>
-        <h4 data-reveal="fade">Ich begleite Unternehmen und Projekte insbesondere dort, wo unterschiedliche Disziplinen zusammenkommen</h4>
+        <h4 data-reveal="fade">Ich begleite Unternehmen und Projekte insbesondere dort, wo unterschiedliche Disziplinen
+          zusammenkommen</h4>
         <div class="advice-image" data-reveal="zoom">
           <AssetImage name="tim-stief-dH6IjhWHNQQ-unsplash.jpg" alt="Architektur als verbindendes Element" />
         </div>
@@ -115,7 +113,8 @@ const prinzipien = [
           <h5 v-for="item in schwerpunkte" :key="item">{{ item }}</h5>
         </div>
         <div class="about-goal">
-          <h3 data-reveal="from-left">Mein Ziel ist es, Orientierung zu schaffen, Entscheidungen vorzubereiten und Veränderungen wirksam umzusetzen.</h3>
+          <h3 data-reveal="from-left">Mein Ziel ist es, Orientierung zu schaffen, Entscheidungen vorzubereiten und
+            Veränderungen wirksam umzusetzen.</h3>
           <div data-reveal="from-right">
             <p>
               Gute Beratung beginnt für mich nicht mit einer vorgefertigten Lösung, sondern mit dem Verständnis für die
@@ -135,7 +134,8 @@ const prinzipien = [
       <div class="container">
         <h2 data-reveal="fade">Meine Arbeit ist geprägt durch</h2>
         <div class="principles-grid">
-          <h5 v-for="(principle, index) in prinzipien" :key="principle" data-reveal :style="{ '--delay': `${index * 70}ms` }">
+          <h5 v-for="(principle, index) in prinzipien" :key="principle" data-reveal
+            :style="{ '--delay': `${index * 70}ms` }">
             {{ principle }}
           </h5>
         </div>
@@ -160,8 +160,10 @@ const prinzipien = [
           </p>
         </div>
         <blockquote data-reveal="from-right">
-          <p>«Mit HABITUS plus habe ich mich entschieden, etwas Neues zu wagen und den Schritt in die Selbstständigkeit zu gehen. Ich bringe damit beide Seiten zusammen:</p>
-          <strong>Den gestalterischen und technischen Blick der Architektur und die Erfahrung aus zwei Jahrzehnten Verkaufs- und Marketingleitung.»</strong>
+          <p>«Mit HABITUS plus habe ich mich entschieden, etwas Neues zu wagen und den Schritt in die Selbstständigkeit
+            zu gehen. Ich bringe damit beide Seiten zusammen:</p>
+          <strong>Den gestalterischen und technischen Blick der Architektur und die Erfahrung aus zwei Jahrzehnten
+            Verkaufs- und Marketingleitung.»</strong>
         </blockquote>
       </div>
       <div class="container about-place-image" data-reveal="zoom">
