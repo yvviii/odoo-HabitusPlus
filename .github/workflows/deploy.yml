@@ -52,7 +52,12 @@ jobs:
           SSH_USER: ${{ secrets.GREEN_USER }}
           REMOTE_PATH: ${{ secrets.GREEN_PATH_HABITUSPLUS }}
         run: |
-          rsync -avz \
-            -e "ssh -i ~/.ssh/id_deploy -p ${SSH_PORT:-22}" \
-            "apps/habitusplus/.output/public/" \
-            "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"
+          tar -czf - -C apps/habitusplus/.output/public . | \
+            ssh \
+              -i ~/.ssh/id_deploy \
+              -o BatchMode=yes \
+              -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=yes \
+              -p "${SSH_PORT:-22}" \
+              "${SSH_USER}@${SSH_HOST}" \
+              "mkdir -p -- '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
