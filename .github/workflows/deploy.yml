@@ -52,12 +52,23 @@ jobs:
           SSH_USER: ${{ secrets.GREEN_USER }}
           REMOTE_PATH: ${{ secrets.GREEN_PATH_HABITUSPLUS }}
         run: |
-          tar -czf - -C apps/habitusplus/.output/public . | \
-            ssh \
-              -i ~/.ssh/id_deploy \
-              -o BatchMode=yes \
-              -o IdentitiesOnly=yes \
-              -o StrictHostKeyChecking=yes \
-              -p "${SSH_PORT:-22}" \
-              "${SSH_USER}@${SSH_HOST}" \
-              "mkdir -p -- '${REMOTE_PATH}' && tar -xzf - -C '${REMOTE_PATH}'"
+          archive="$(mktemp)"
+          trap 'rm -f "$archive"' EXIT
+          tar -czf "$archive" -C apps/habitusplus/.output/public .
+          scp \
+            -q \
+            -i ~/.ssh/id_deploy \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -P "${SSH_PORT:-22}" \
+            "$archive" \
+            "${SSH_USER}@${SSH_HOST}:/tmp/habitusplus-deploy.tar.gz"
+          ssh \
+            -i ~/.ssh/id_deploy \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -p "${SSH_PORT:-22}" \
+            "${SSH_USER}@${SSH_HOST}" \
+            "mkdir -p -- '${REMOTE_PATH}' && tar -xzf /tmp/habitusplus-deploy.tar.gz -C '${REMOTE_PATH}' && rm -f /tmp/habitusplus-deploy.tar.gz"
