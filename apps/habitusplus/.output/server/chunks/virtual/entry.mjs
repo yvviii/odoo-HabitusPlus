@@ -975,17 +975,17 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "about",
 		path: "/about",
-		component: () => import('../build/about-DNtqmSrw.mjs')
+		component: () => import('../build/about-BU44O0io.mjs')
 	},
 	{
 		name: "contactus",
 		path: "/contactus",
-		component: () => import('../build/contactus-DYtVTNA6.mjs')
+		component: () => import('../build/contactus-BxTBXMp5.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-Cf-MOCFV.mjs')
+		component: () => import('../build/pages-Bidogph-.mjs')
 	}
 ];
 //#endregion
@@ -1279,7 +1279,7 @@ function resolveLayoutName(route, name) {
 }
 //#endregion
 //#region virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Flayouts.mjs
-var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default = { default: defineAsyncComponent(() => import('../build/default-C9dxaxfU.mjs').then((m) => m.default || m)) };
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default = { default: defineAsyncComponent(() => import('../build/default-CRhJLZvc.mjs').then((m) => m.default || m)) };
 //#endregion
 //#region node_modules/nuxt/dist/app/components/nuxt-layout.js
 var LayoutLoader = defineComponent({
@@ -1540,7 +1540,7 @@ var _sfc_main$1 = {
 		const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
 		const description = _error.message || _error.toString();
 		const stack = void 0;
-		const _Error404 = defineAsyncComponent(() => import('../build/error-404-z_Z1x5a6.mjs'));
+		const _Error404 = defineAsyncComponent(() => import('../build/error-404-DeiuSY08.mjs'));
 		const _Error = defineAsyncComponent(() => import('../build/error-500-BnnD4Qz6.mjs'));
 		const ErrorTemplate = is404 ? _Error404 : _Error;
 		return (_ctx, _push, _parent, _attrs) => {

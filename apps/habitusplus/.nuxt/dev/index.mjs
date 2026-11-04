@@ -658,7 +658,7 @@ const _inlineRuntimeConfig = {
       }
     }
   },
-  "appSecret": "1e43c23dd190f2c7b7b03849b0378dd7aa685afddd430cb9a41fc5b112f8268c",
+  "appSecret": "3d13f87cf6aa57bd930ee30cf4c51b80a994e120a566e3db68e1243437df5522",
   "public": {
     "contactEndpoint": ""
   },

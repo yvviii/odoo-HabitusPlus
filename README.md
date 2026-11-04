@@ -5,7 +5,7 @@ Monorepo für zwei Nuxt-4-Webseiten, Odoo (SaaS 19.4+e) ist Backend und Datenban
 | Seite | Ordner | Domain | Ziel |
 |---|---|---|---|
 | A | `apps/habitusplus` | www.habitusplus.ch | green.ch |
-| B | `apps/schlossberg` | www.restaurantschlossberg.ch | green.ch |
+| B | `apps/schlossberg` | www.restaurantschlossberg.ch | Odoo (aktuell) |
 
 Gemeinsamer Code (Odoo-Client, Komponenten) liegt in `layers/base`.
 
@@ -38,7 +38,7 @@ Der API-Key wird in Odoo im eigenen Benutzerprofil unter Konto-Sicherheit erzeug
 
 ## Deployment (GitHub Actions)
 
-Bei jedem Push auf `main` und nachts um 04:00 UTC baut `.github/workflows/deploy.yml` beide Seiten und lädt sie per rsync über SSH hoch. Dazu unter GitHub → Settings → Secrets and variables → Actions diese Secrets anlegen:
+Bei jedem Push auf `main` und nachts um 04:00 UTC baut `.github/workflows/deploy.yml` die Habitusplus-Seite und lädt sie per rsync über SSH nach green.ch hoch. Schlossberg bleibt im Repository, wird aber aktuell weiterhin über Odoo gehostet und daher nicht nach green.ch deployt. Dazu unter GitHub → Settings → Secrets and variables → Actions diese Secrets anlegen:
 
 | Secret | Inhalt |
 |---|---|
@@ -48,7 +48,6 @@ Bei jedem Push auf `main` und nachts um 04:00 UTC baut `.github/workflows/deploy
 | `GREEN_USER` | SSH-Benutzer |
 | `GREEN_SSH_KEY` | privater SSH-Schlüssel (nur für das Deployment erzeugen) |
 | `GREEN_PATH_HABITUSPLUS` | Zielordner der Seite A auf dem Server |
-| `GREEN_PATH_SCHLOSSBERG` | Zielordner der Seite B auf dem Server |
 
 Der öffentliche Teil des Schlüssels kommt bei green.ch in die erlaubten SSH-Schlüssel.
 
@@ -56,7 +55,7 @@ Der öffentliche Teil des Schlüssels kommt bei green.ch in die erlaubten SSH-Sc
 
 - Der Upload überschreibt `index.html` und gleichnamige Dateien im Zielordner. Sichere den bestehenden Inhalt von Seite A vorher.
 - Es wird nichts gelöscht (kein `--delete`). Alte Build-Dateien in `_nuxt/` bleiben liegen und können gelegentlich von Hand entfernt werden.
-- Seite B funktioniert erst, wenn die Domain restaurantschlossberg.ch bei green.ch als Domain im Paket angelegt ist und das DNS dorthin zeigt.
+- Für einen späteren Umzug von Schlossberg zu einer außerhalb von Odoo gehosteten statischen Seite braucht es ein eigenes Hosting-Ziel und eine separate Deployment-Konfiguration.
 
 ## Seite A (habitusplus.ch): Stand des Nachbaus
 

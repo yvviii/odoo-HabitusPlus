@@ -15,14 +15,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        site:
-          - app: habitusplus
-            path_secret: GREEN_PATH_HABITUSPLUS
-          - app: schlossberg
-            path_secret: GREEN_PATH_SCHLOSSBERG
     steps:
       - uses: actions/checkout@v4
 
@@ -36,7 +28,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Statische Seite bauen
-        run: pnpm --filter ${{ matrix.site.app }} generate
+        run: pnpm --filter habitusplus generate
         env:
           NUXT_ODOO_URL: ${{ secrets.ODOO_URL }}
           NUXT_ODOO_DB: ${{ secrets.ODOO_DB }}
@@ -58,9 +50,9 @@ jobs:
           SSH_HOST: ${{ secrets.GREEN_HOST }}
           SSH_PORT: ${{ secrets.GREEN_PORT }}
           SSH_USER: ${{ secrets.GREEN_USER }}
-          REMOTE_PATH: ${{ secrets[matrix.site.path_secret] }}
+          REMOTE_PATH: ${{ secrets.GREEN_PATH_HABITUSPLUS }}
         run: |
           rsync -avz \
             -e "ssh -i ~/.ssh/id_deploy -p ${SSH_PORT:-22}" \
-            "apps/${{ matrix.site.app }}/.output/public/" \
+            "apps/habitusplus/.output/public/" \
             "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"
