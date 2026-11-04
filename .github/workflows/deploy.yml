@@ -55,15 +55,16 @@ jobs:
           archive="$(mktemp)"
           trap 'rm -f "$archive"' EXIT
           tar -czf "$archive" -C apps/habitusplus/.output/public .
-          scp \
+          printf 'put %s /tmp/habitusplus-deploy.tar.gz\n' "$archive" | \
+            sftp \
             -q \
+            -b - \
             -i ~/.ssh/id_deploy \
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes \
             -P "${SSH_PORT:-22}" \
-            "$archive" \
-            "${SSH_USER}@${SSH_HOST}:/tmp/habitusplus-deploy.tar.gz"
+            "${SSH_USER}@${SSH_HOST}"
           ssh \
             -i ~/.ssh/id_deploy \
             -o BatchMode=yes \
