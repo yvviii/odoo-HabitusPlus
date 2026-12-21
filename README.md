@@ -2,10 +2,10 @@
 
 Monorepo für zwei Nuxt-4-Webseiten, Odoo (SaaS 19.4+e) ist Backend und Datenbank.
 
-| Seite | Ordner | Domain | Ziel |
-|---|---|---|---|
-| A | `apps/habitusplus` | www.habitusplus.ch | green.ch |
-| B | `apps/schlossberg` | www.restaurantschlossberg.ch | Odoo (aktuell) |
+| Seite | Ordner             | Domain                       | Ziel           |
+| ----- | ------------------ | ---------------------------- | -------------- |
+| A     | `apps/habitusplus` | www.habitusplus.ch           | green.ch       |
+| B     | `apps/schlossberg` | www.restaurantschlossberg.ch | Odoo (aktuell) |
 
 Gemeinsamer Code (Odoo-Client, Komponenten) liegt in `layers/base`.
 
@@ -28,8 +28,10 @@ Beispiel in einer Server-Route (z. B. `apps/habitusplus/server/api/partner.get.t
 
 ```ts
 export default defineEventHandler((event) =>
-  odooSearchRead(event, 'res.partner', [['is_company', '=', true]], ['name'], { limit: 10 }),
-)
+  odooSearchRead(event, "res.partner", [["is_company", "=", true]], ["name"], {
+    limit: 10,
+  }),
+);
 ```
 
 In der Seite: `const { data } = await useFetch('/api/partner')`.
@@ -38,18 +40,18 @@ Der API-Key wird in Odoo im eigenen Benutzerprofil unter Konto-Sicherheit erzeug
 
 ## Deployment (GitHub Actions)
 
-Bei jedem Push auf `main` und nachts um 04:00 UTC baut `.github/workflows/deploy.yml` die Habitusplus-Seite und lädt sie per rsync über SSH nach green.ch hoch. Schlossberg bleibt im Repository, wird aber aktuell weiterhin über Odoo gehostet und daher nicht nach green.ch deployt. Dazu unter GitHub → Settings → Secrets and variables → Actions diese Secrets anlegen:
+Bei jedem Push auf `main` und nachts um 04:00 UTC baut `.github/workflows/deploy.yml` die Habitusplus-Seite und lädt sie per SFTP über SSH nach green.ch hoch. Schlossberg bleibt im Repository, wird aber aktuell weiterhin über Odoo gehostet und daher nicht nach green.ch deployt. Dazu unter GitHub → Settings → Secrets and variables → Actions diese Secrets anlegen:
 
-| Secret | Inhalt |
-|---|---|
-| `ODOO_URL`, `ODOO_DB`, `ODOO_API_KEY` | Odoo-Zugang |
-| `GREEN_HOST` | SSH-Host von green.ch |
-| `GREEN_PORT` | SSH-Port (leer lassen = 22) |
-| `GREEN_USER` | SSH-Benutzer |
-| `GREEN_SSH_KEY` | privater SSH-Schlüssel (nur für das Deployment erzeugen) |
-| `GREEN_PATH_HABITUSPLUS` | Zielordner der Seite A auf dem Server |
+| Secret                                | Inhalt                                |
+| ------------------------------------- | ------------------------------------- |
+| `ODOO_URL`, `ODOO_DB`, `ODOO_API_KEY` | Odoo-Zugang                           |
+| `GREEN_HOST`                          | SSH-Host von green.ch                 |
+| `GREEN_PORT`                          | SSH-Port (leer lassen = 22)           |
+| `GREEN_USER`                          | primärer FTP-Benutzer für SSH/SFTP    |
+| `GREEN_PASSWORD`                      | Passwort des primären FTP-Benutzers   |
+| `GREEN_PATH_HABITUSPLUS`              | Zielordner der Seite A auf dem Server |
 
-Der öffentliche Teil des Schlüssels kommt bei green.ch in die erlaubten SSH-Schlüssel.
+SSH/SFTP ist bei Linux-Webhosting ab S 3.0 verfügbar. Die SSH-Verbindungsdaten findest du unter Hosting → FTP → FTP-Zugänge → Aktionen → Verbindungsdaten. Green nennt dafür Port 22, den primären FTP-Benutzer und dessen Passwort. Der FTP-Port 21 ist nicht der SSH/SFTP-Port.
 
 ## Vor dem ersten Deploy
 
